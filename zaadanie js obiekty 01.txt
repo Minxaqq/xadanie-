@@ -1,0 +1,79 @@
+function test(x, y) { 
+
+ console.log('x:', x); 
+
+ console.log('y:', y); 
+
+ console.log('arguments.length:', arguments.length); 
+
+ console.log('arguments[0]:', arguments[0]); 
+
+ console.log('arguments[2]:', arguments[2]); 
+
+} 
+
+  
+
+// Wywołanie 1 
+
+test(10, 20, 30); 
+
+  
+
+// Wywołanie 2 
+
+test(5); 
+
+  
+
+// Wywołanie 3 
+
+test(); 
+
+  
+
+Pytania: 
+
+Co zostanie wypisane dla każdego z trzech wywołań funkcji test? 
+
+-1) Wywołanie: test(10, 20, 30)
+x: 10
+y: 20
+arguments.length: 3
+arguments[0]: 10
+arguments[2]: 30
+
+
+2) Wywołanie: test(5)
+x: 5
+y: undefined
+arguments.length: 1
+arguments[0]: 5
+arguments[2]: undefined
+
+
+3) Wywołanie: test()
+x: undefined
+y: undefined
+arguments.length: 0
+arguments[0]: undefined
+arguments[2]: undefined
+
+Dlaczego arguments[2] ma określoną wartość w wywołaniu 1, mimo że funkcja deklaruje tylko dwa parametry?
+
+- Bo arguments przechowuje wszystkie przekazane argumenty, nawet jeśli funkcja ma mniej parametrów.
+Dlatego trzeci argument (30) jest dostępny jako arguments[2].
+
+Co się stanie z trzecim argumentem (30) w wywołaniu 1? Czy jest on używany? 
+
+-Trzeci argument (30) nie jest przypisany do żadnego parametru funkcji, więc nie jest używany automatycznie.
+Można go użyć tylko wtedy, gdy odwołamy się do niego przez arguments[2].
+
+Czy obiekt arguments to tablica? Jak to sprawdzić? 
+
+-Nieto obiekt tablicopodobny.
+
+
+Jak można przekonwertować obiekt arguments na prawdziwą tablicę? 
+
+-Array.from(arguments);
